@@ -1,6 +1,6 @@
 ## FANCI documentation
 * [FANCI Documentation](https://github.com/NorESMhub/FANCI)
-
+* [FANCI setup on Olivia (workshop 26)](https://github.com/NorESMhub/FANCI/wiki/Set%E2%80%90up-for-FANCI-on-olivia-(from-workshop-26))
 ## NorESMhub/FANCI code development:
 This section contains the workflows for anyone who is developing FANCI -- that is, making any change to the FANCI code, build method, or configuration.
 * [How to notify  of a problem or bug in FANCI](https://github.com/NorESMhub/FANCI/wiki/FANCI-Development-Workflow-in-GitHub#how-to-raise-an-issue)
