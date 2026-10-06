@@ -1,4 +1,3 @@
-# NorESM / CAM FANCI aerosol — repo setup on Olivia
 
 Setup guide. It covers **two** repos:
 
