@@ -63,7 +63,7 @@ There are several stages in setting up your git and GitHub development environme
 
     If you will be pushing changes to GitHub (either to your own fork or to shared forks), or if you will be pulling changes from private repositories on GitHub, then it's worth the time to set up ssh keys for each machine you'll be using. By doing so, you won't have to enter your password when pushing to or pulling from GitHub.
 
-    See [https://help.github.com/articles/connecting-to-github-with-ssh](https://help.github.com/articles/connecting-to-github-with-ssh/) for instructions. After doing this, you can use the ssh form of GitHub URLs (e.g., `git@github.com:NorESMhub/cam.git`) in place of the `https` form.
+    See [https://help.github.com/articles/connecting-to-github-with-ssh](https://help.github.com/articles/connecting-to-github-with-ssh/) for instructions. After doing this, you can use the ssh form of GitHub URLs (e.g., `git@github.com:NorESMhub/FANCI.git`) in place of the `https` form.
 
 4. Configure GitHub notifications (optional): It is important to keep track of activity on GitHub but there are ways to manage how you are notified.
     * **Controlling how you receive notifications**: Click on your profile picture in the upper-right of any GitHub page, then click on "Settings", and then on "Notifications". You will see several options, here are a few recommended settings:
@@ -80,7 +80,7 @@ git has global settings which apply to all repository clones on your machine. Th
 git config --global user.name "Your Name"
 git config --global user.email <GitHub email address>
 ```
-We recommend that you use your UCAR email address as your GitHub email address but if you use another address, you can add your UCAR email address by clicking on your profile picture in the upper-right of any GitHub page, then clicking on "Settings", and then on "Emails".
+We recommend that you use your work email address as your GitHub email address but if you use another address, you can add your work email address by clicking on your profile picture in the upper-right of any GitHub page, then clicking on "Settings", and then on "Emails".
 
 ### Recommended git global configuration settings
 You can set which editor to use for log messages, etc., with:
@@ -158,7 +158,7 @@ When you create a clone, your clone will contain pointers all the branches that 
 ```
 for example
 ```
-  git branch new_feature cam6_2_024
+  git branch new_feature fanci1_0_0
 ```
 - To check out a local branch:
 ```
@@ -197,7 +197,7 @@ git remote rename origin NorESMhub
 
 You can set the remote name as part of a clone command (the default is 'origin'):
 ```
-git clone -o NorESMhub https://github.com/NorESMhub/cam
+git clone -o NorESMhub https://github.com/NorESMhub/FANCI
 ```
 
 ### Adding remotes (new upstream repository locations)
@@ -210,9 +210,9 @@ git fetch --tags NorESMhub
 You should see messages much like a new clone when you execute the `git fetch` command.
 Note that you can call the new remote anything, in this example we are calling it NorESMhub.
 
-# Updating your branch to latest cam_development
+# Updating your branch to latest noresm_develop
 
-Note that while this section explains how to update your local branch to the NorESMhub/cam_development branch, the instructions can easily be generalized for any branch from any upstream remote.
+Note that while this section explains how to update your local branch to the NorESMhub/noresm_develop branch, the instructions can easily be generalized for any branch from any upstream remote.
 
 Before starting, you should have either:
 - A fresh clone of your fork with the branch you wish to update checked out (see [Create a new clone](https://github.com/NorESMhub/FANCI/wiki/git-and-GitHub#create-a-new-clone) and [Working with branches](https://github.com/NorESMhub/FANCI/wiki/git-and-GitHub#working-with-branches)).
@@ -220,10 +220,10 @@ Before starting, you should have either:
 
 Add the upstream remote, if you have not already done so (see [Adding remotes](https://github.com/NorESMhub/FANCI/wiki/git-and-GitHub#adding-remotes-new-upstream-repository-locations)).
 
-Merge the specific remote/branch into your branch.  In this example, it is NorESMhub/cam_development
+Merge the specific remote/branch into your branch.  In this example, it is NorESMhub/noresm_develop
 ```
 git fetch NorESMhub
-git merge NorESMhub/cam_development
+git merge NorESMhub/noresm_develop
 ```
 
 # Comparing differences using git diff
