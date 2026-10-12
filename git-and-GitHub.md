@@ -25,7 +25,7 @@
 - For a glossary of common terms used in git and GitHub documentation, see the [GitHub glossary](https://help.github.com/en/articles/github-glossary).
 - [GitHub's Git Handbook](https://guides.github.com/introduction/git-handbook/) offers a brief overview of git and GitHub, including example workflows and links to more in-depth resources.
 - Software Carpentry offers a [hands-on introduction to git](https://swcarpentry.github.io/git-novice/).
-- A highly-regarded, comprehensive git reference is the book Pro Git (available as a [book](https://www.boulderbookstore.net/book/9781484200773) or a [free pdf](https://git-scm.com/book)).
+- A highly-regarded, comprehensive git reference is the book Pro Git (available as a [book](https://deichman.no/sok/tittel%253A%2522Pro%2520Git%2522) or a [free pdf](https://git-scm.com/book)).
    - The first three chapters of Pro Git, along with sections 6.1 and 6.2 on GitHub, are particularly useful if you're getting started with git. [1]
    - The site also contains [links](https://git-scm.com/doc) to git reference pages along with introductory videos on git.
    - You can skip the last section of chapter 3, on rebasing, until you have more experience with git. It's easy to cause problems for yourself or others with rebasing so only use rebasing in FANCI following the workflow instructions below as rebasing rewrites history, which can make it impossible to reproduce exactly what you have done before.
@@ -46,9 +46,9 @@ Git also offers extensive built-in (i.e., command line) help, although it can be
 
 # How to set-up your git development environment
 There are several stages in setting up your git and GitHub development environment. Below, they are broken into three sections which represent the different stages:
-* [One time GitHub setup](https://github.com/gold2718/FANCI/wiki/git-and-GitHub#one-time-github-setup)
-* [Set up git environment on new machine](https://github.com/gold2718/FANCI/wiki/git-and-GitHub#set-up-git-environment-on-new-machine)
-* [Working with clones](https://github.com/gold2718/FANCI/wiki/git-and-GitHub#working-with-clones)
+* [One time GitHub setup](#one-time-github-setup)
+* [Set up git environment on new machine](#set-up-git-environment-on-new-machine)
+* [Working with clones](#working-with-clones)
 
 ## One time GitHub setup
 1.  Set-up personal github account (if one does not already exist):

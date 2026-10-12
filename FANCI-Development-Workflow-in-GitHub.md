@@ -210,7 +210,7 @@ Once your modifications have been merged into the official CAM repo, you may hav
  issue list to make sure your issue doesn't already exist.  This can also be done by goin
 g to the main CAM GitHub page, and then selecting the issues tab:
 
-    [[workflow_images/CAM_issues_tab_circle.png]]
+    [[workflow_images/FANCI_issues_tab.png]]
 
     From there you can either scroll or use the search bar to look through the already existing issu
 es, with numerous different filtering options available. For instance, by not using the `is:open` fi
