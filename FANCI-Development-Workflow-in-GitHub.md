@@ -4,6 +4,7 @@ This page contains the standard workflow for development and/or bug fixes for th
 - [**How to use the FANCI GitHub page**](#how-to-use-the-fanci-github-page)
 - [**How to make/store revisions to your personal FANCI repository**](#how-to-makestore-revisions-to-your-personal-fanci-repository-github-fork)
 - [**How to submit code changes to be included in NorESMhub/FANCI**](#how-to-submit-code-changes-to-be-included-in-noresmhubfanci)
+- [**Updating CAM after a FANCI update](#updating-cam-after-a-fanci-update)
 - [**How to remove old or unused branches**](#how-to-remove-old-or-unused-branches)
 
 ## This page is a work in progress, and will likely be edited frequently over the next several weeks/months.
@@ -79,11 +80,11 @@ If you leave out the machine/compiler specification (`<MACHINE>_<COMPILER>`), CI
 
 A CAM test example is:
 ```
-% ./create_test SMS_D_Ln9.f19_f19_mg17.FW4madSD.hobart_nag.cam-outfrq9s
+% ./create_test SMS_D_Ln9_P54.ne3pg3_ne3pg3_mg37.SecDust.olivia_gnu.cam-fanci
 ```
-where the last field is the particular configuration and run time modifications for this test. See the [CIME manual](https://esmci.github.io/cime/) section on [testing](https://esmci.github.io/cime/versions/master/html/glossary/index.html#testing) for more details.
-* Run the aux_cam test suite:
-The aux_cam suite contains several tests which cover a variety of CAM simulation types. To run it, use this form of `create_test`:
+where the last field is the particular configuration and run time modifications for this test. See the [CIME manual](https://esmci.github.io/cime/) section on [testing](https://esmci.github.io/cime/versions/master/html/system_testing.html) for more details.
+* Run the aux_fanci test suite:
+The aux_fanci suite contains tests which use FANCI. To run it, use this form of `create_test`:
 ```
 % ./create_test --xml-category aux_FANCI --xml-compiler nag --test-id foo --output-root <scratch_dir> --test-root <scratch_dir>
 ```
@@ -93,56 +94,12 @@ The aux_cam suite contains several tests which cover a variety of CAM simulation
 ```
 Use the `--help` option for details.
 
-Finally, if running tests on Cheyenne, make sure to use the `qcmd` command to avoid running the test on the log-in nodes, like so:
-```
-% qcmd -- ./create_test <test_args>
-```
-where `<test_args>` are all the different `create_test` input arguments and flags described above.
+Before submitting a CAM pull request, you should also run the more extensive aux_cam_noresm test suite.
 
 Note that the master list of CAM tests is in `<CAMROOT>/cime_config/testdefs/testlist_cam.xml` and the testmods are in `<CAMROOT>/cime_config/testdefs/testmods_dirs`.
 
 # How to submit code changes to be included in NorESMhub/FANCI
 (i.e., opening and managing a Pull Request)
-
-NOTE:  If you are developing a new physics parameterization, then please make sure to also do these same steps for the [FANCI/atmospheric_physics](https://github.com/NorESMhub/atmospheric_physics) repo, and to follow the instructions listed below in the [physics parameterization section](#how-to-add-a-new-physics-parameterization-to-cam).
-
-1.  Update the ChangeLog describing the code changes made, as well as the results of the CAM tests.  The ChangeLog itself can be found in your local branch and/or fork here:
-
-```
-<CAM>/doc/ChangeLog
-```
-
-where `<CAM>` is the name of the local directory in which you have cloned your CAM fork.  Once your ChangeLog additions have been made, commit and push the modified ChangeLog back to your fork using the same instructions above for the source code modifications.  Please note that you do not need to run any additional tests, as long as the only file you changed is the ChangeLog itself.
-
-2. Make sure there is an [open issue on NorESMhub/FANCI](https://github.com/NorESMhub/FANCI/issues) describing the need for your change.
-    - If you are a developer, follow the [instructions for opening a new issue](#adding-an-issue-to-the-cam-git-repository). If not, contact an AMP scientist or software engineer who can work with you to open an appropriate issue.
-    - Before creating the Pull Request, be sure the issue is up to date.
-
-3. Be sure your code conforms to the [CAM Coding Standards](https://github.com/NorESMhub/CAM/wiki/CAM-Coding-Standards).
-
-4. Open a Pull Request (PR) or work with a CAM software engineer.
-    - Update the issue and indicate that your code changes are ready to be added to CAM development.
-
-    - Go to your FANCI fork's GitHub page, and select the "Pull requests" tab:
-
-    [[workflow_images/FANCI_PR_tab_circle.png]]
-
-    - Create a new pull request using the "new pull request" button:
-
-    [[workflow_images/new_PR_button.png]]
-
-    - Set the "base repository" to "NorESMhub/FANCI", and the "base" to your branch of interest (likely "noresm_develop")
-   -- IMPORTANT NOTE -- If you believe your comparison branch is not noresm_develop, please contact a CAM SE to verify that this is correct:
-
-    [[workflow_images/PR_option_base_square.png]]
-
-    - Set the "head repository" to your FANCI fork repo, and the "compare" to your newly created branch:
-
-    [[workflow_images/PR_option_head_square.png]]
-
-    - If the phrase "Able to merge" is present, then select "create pull request":
-
-    [[workflow_images/create_PR_button.png]]
 
     - Add a title for your request, along with a description of what your pull request is doing. Fill out all fields in the template while removing any template comments. Be sure to list the issue(s) which are addressed by this pull request, taking care to use the [correct syntax](https://help.github.com/en/articles/closing-issues-using-keywords).
     - Select the appropriate labels for this PR (e.g., "bug fix", "enhancement")
@@ -159,33 +116,21 @@ where `<CAM>` is the name of the local directory in which you have cloned your C
 
 7. When you feel you have addressed all reviewer change requests, ask all reviewers to re-review the PR. To do this, click the "Re-request review" icon (two circular arrows) to the right of each reviewer's GitHub ID in the "Reviewers" list in the upper-right of the PR page. This notifies each reviewer to re-review the code. Repeat the last step and this step until there are no more change requests.
 
-8. Once the changes are complete, your PR will be put in line for an upcoming CAM tag, usually the next one.  When that slot opens, the primary CAM SE will run the CAM regression tests, fix any issues which may be uncovered and make final edits to the ChangeLog.  At this point you have two choices on how to bring back the changes made by the CAM SE to your fork.
-    1. Change permissions in your CAM fork and allow the primary CAM SE write permission to your repo.  That person will then push the changes back to your fork directly.  You will be able to see the changes after this has been pushed back if you want.
-    2. The CAM SE will open a Pull Request to your fork with the required changes, and you will review the changes and accept them back into your fork.
+8. After the review is complete, the person assigned to the PR should merge the code. After that, the new merge point may be tagged and the relevant CAM branch should be updated.
 
-9. The CAM SE will then hit the button on GitHub to bring your changes into the CAM GitHub repository.
+# Updating CAM after a FANCI update
 
-10.  Finally, if you are an NCAR Software Engineer, and need to bring in code changes to an official CAM branch yourself, then you must follow the [specialized CAM SE workflow](https://github.com/NorESMhub/CAM/wiki/CAM-SE-Workflows).
+After a FANCI update, you will also need to update CAM.
 
-# How to add a new physics parameterization to CAM
+1. Create a branch of CAM in your fork (usually starting from the head of NorESMhub/fanci_develop). You may have already done this as part of your FANCI development and testing.
 
-CAM is currently converting its physics parameterizations to be CCPP compliant, which means if you are interested in adding a new physics process to the model there are an extra set of instructions to follow in order to ease this conversion effort.  The extra steps are as follows:
+2. Make sure FANCI is checked out to the latest update, usually the head of NorESMhub/FANCI/fanci_develop or the latest tag.
 
-1.  Make sure your physics parameterization (named `XXX` here) is split into the following set of subroutines:
+3. Edit the .gitmodules file at the top level of CAM. Modify the `fxtag` entry under the FANCI entry to be the correct tag or hash.
 
-    - `XXX_init`           -> Optional subroutine for any code that should be run only once at model initialization (e.g. reading namelists).
-    - `XXX_timestep_init`  -> Optional subroutine for any code that should be run at the beginning of a physics timestep (e.g. reading a file).
-    - `XXX_run`            -> **Required** subroutine for the core physics code (e.g. the calculation of state tendencies).
-    - `XXX_timestep_final` -> Optional subroutine for any code that should run at the end of the a physics timestep (e.g. setting surface quantities for coupling).
-    - `XXX_final`          -> Optional subroutine for any code that should be run only once at model finalization (e.g. deallocation of variables).
+4. Commit .gitmodules and src/chemistry/FANCI (and possibly other relevant CAM changes) and push to the branch on your fork.
 
-2.  Along with the issue in NorESMhub/FANCI, also add an issue to [FANCI/atmospheric_physics](https://github.com/NorESMhub/atmospheric_physics).
-
-3.  Create a fork of FANCI/atmospheric_physics, and then create a new branch in your fork where you'll add the physics parameterization subroutines you created in step 1.  Once that branch has been successfully pushed to your fork with the relevant changes then please open a PR to FANCI/atmospheric_physics using that branch.
-
-4.  Add the code in your fork/branch of CAM that is needed to appropriately use the new physics subroutines in your fork/branch of atmospheric_physics.  This will require you to update the `Externals_CAM.cfg` file in CAM to make sure the "atmos_phys" external is pointing to the branch on your fork.  Once this is done open a second PR to NorESMhub/FANCI.
-
-If you are unclear about how to actually do any of these specific steps, please read the sections above, and note that all of the same steps that are listed for NorESMhub/FANCI can also be done in FANCI/atmospheric_physics.
+5. Open a pull request back to NorESMhub/fanci_develop and follow similar steps to handling a FANCI PR (see above).
 
 # How to remove old or unused branches
 
