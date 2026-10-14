@@ -99,8 +99,19 @@ Before submitting a CAM pull request, you should also run the more extensive aux
 Note that the master list of CAM tests is in `<CAMROOT>/cime_config/testdefs/testlist_cam.xml` and the testmods are in `<CAMROOT>/cime_config/testdefs/testmods_dirs`.
 
 # How to submit code changes to be included in NorESMhub/FANCI
-(i.e., opening and managing a Pull Request)
+### Opening and managing a Pull Request
 
+1. Open a pull request. This requires several sub-steps.
+
+- Start a new pull request. If there is an appropriate green "Compare & pull request" button, you can use that. Otherwise, find the "Contribute" dropdown and select the green "Open pull request" button.
+
+    [[workflow_images/ContributeButton.png]]
+
+- Make sure all four endpoints are set correctly:
+    - **base repository:**: `NorESMhub/FANCI`
+    - **base:**: `fanci_develop`
+    - **head repository:**: `<your fork>/FANCI`
+    - **compare:**: `<your PR branch>`
 - Add a title for your request, along with a description of what your pull request is doing. Fill out all fields in the template while removing any template comments. Be sure to list the issue(s) which are addressed by this pull request, taking care to use the [correct syntax](https://help.github.com/en/articles/closing-issues-using-keywords).
 - Select the appropriate labels for this PR (e.g., "bug fix", "enhancement")
 - Select reviewers if you are able to. Otherwise, one of the FANCI maintainers will assign reviewers. They will also assign the PR to the person who will merge the PR when it is ready.
