@@ -14,6 +14,10 @@ This page contains the standard workflow for development and/or bug fixes for th
 
 The FANCI GitHub page has Code, Issues, Pull requests, Discussions, and a Wiki.
 
+- If there is a problem with the code or with running experiments, [open an issue](#-adding-an-issue-to-the-fanci-git-repository)
+- To discuss the science behind FANCI, [use the discussions page](#-using-the-discussions-page).
+- To contribute to FANCI (including bug fixes), [open a pull request](#-opening-and-managing-a-pull request)
+
 # How to make/store revisions to your personal FANCI repository (GitHub fork)
 
 1. You will work on your fork in a clone.
@@ -83,7 +87,7 @@ A CAM test example is:
 % ./create_test SMS_D_Ln9_P54.ne3pg3_ne3pg3_mg37.SecDust.olivia_gnu.cam-fanci
 ```
 where the last field is the particular configuration and run time modifications for this test. See the [CIME manual](https://esmci.github.io/cime/) section on [testing](https://esmci.github.io/cime/versions/master/html/system_testing.html) for more details.
-* Run the aux_fanci test suite:
+- Run the aux_fanci test suite:
 The aux_fanci suite contains tests which use FANCI. To run it, use this form of `create_test`:
 ```
 % ./create_test --xml-category aux_FANCI --xml-compiler nag --test-id foo --output-root <scratch_dir> --test-root <scratch_dir>
@@ -164,8 +168,7 @@ Once your modifications have been merged into the official CAM repo, you may hav
 # Adding an issue to the FANCI git repository:
 
 1.  Go to [FANCI's GitHub issues page](https://github.com/NorESMhub/FANCI/issues) and search the
- issue list to make sure your issue doesn't already exist.  This can also be done by goin
-g to the main FANCI GitHub page, and then selecting the issues tab:
+ issue list to make sure your issue doesn't already exist.  This can also be done by going to the main FANCI GitHub page, and then selecting the issues tab:
 
     [[workflow_images/FANCI_issues_tab.png]]
 
@@ -177,23 +180,21 @@ lter, you can find out if this issue has been discussed and closed.
 
     [[workflow_images/new_issue_button.png]]
 
-    To the right of the search bar.  From there, add a title, a description of the bug or desired ne
-w feature.
+    To the right of the search bar.  From there, add a title, a description of the bug or desired new feature.
 
-3. Select a project (or projects) for the issue, with the project denoting which branch(es) the issu
-e is associated with.
-    - This is done by clicking the gear icon to the right of the **Projects** list which is to the r
-ight of the issue description section.
-
-4. Add the appropriate labels (e.g., "bug", "enhancement").
+3. Add the appropriate labels (e.g., "bug", "enhancement").
     - This is done by clicking the gear icon to the right of the **Labels** list which is to the rig
 ht of the issue description section.
 
-5. Add an assignee. Unless you already know which CAM SE will be working on this issue, add the CAM
-SE in charge of scheduling (currently Cheryl Craig - github ID cacraigucar) to the issue.
-    - This step is very important as it will be the hand-off of your issue to one of the CAM softwar
-e engineers for it to be added to the integration schedule.
-    - Adding an assignee is done by clicking the gear icon to the right of the **Assignees** list wh
-ich is to the right of the issue title.
+4. Add an assignee who will handle the issue (if you know this).
+    - Adding an assignee is done by clicking the gear icon to the right of the **Assignees** list which is to the right of the issue title.
 
-6. Once finished, submit the new issue to the FANCI issue list (by clicking on the green, "Create" button).
+5. Once finished, submit the new issue to the FANCI issue list (by clicking on the green, "Create" button).
+
+# Using the discussions page
+
+To get to the discussions page, click the discussions tab from the repo.
+
+[[workflow_images/FANCI_discussions_tab.png]]
+
+Simply contribute to an existing discussion or start a new one by clicking the green "New discussion" button.
