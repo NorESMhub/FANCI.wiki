@@ -14,9 +14,9 @@ This page contains the standard workflow for development and/or bug fixes for th
 
 The FANCI GitHub page has Code, Issues, Pull requests, Discussions, and a Wiki.
 
-- If there is a problem with the code or with running experiments, [open an issue](#-adding-an-issue-to-the-fanci-git-repository)
-- To discuss the science behind FANCI, [use the discussions page](#-using-the-discussions-page).
-- To contribute to FANCI (including bug fixes), [open a pull request](#-opening-and-managing-a-pull request)
+- If there is a problem with the code or with running experiments, [open an issue](#adding-an-issue-to-the-fanci-git-repository)
+- To discuss the science behind FANCI, [use the discussions page](#using-the-discussions-page).
+- To contribute to FANCI, including bug fixes, [open a pull request](#how-to-submit-code-changes-to-be-included-in-noresmhubfanci)
 
 # How to make/store revisions to your personal FANCI repository (GitHub fork)
 
