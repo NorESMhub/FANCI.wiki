@@ -4,7 +4,7 @@ This page contains the standard workflow for development and/or bug fixes for th
 - [**How to use the FANCI GitHub page**](#how-to-use-the-fanci-github-page)
 - [**How to make/store revisions to your personal FANCI repository**](#how-to-makestore-revisions-to-your-personal-fanci-repository-github-fork)
 - [**How to submit code changes to be included in NorESMhub/FANCI**](#how-to-submit-code-changes-to-be-included-in-noresmhubfanci)
-- [**Updating CAM after a FANCI update](#updating-cam-after-a-fanci-update)
+- [**Updating CAM after a FANCI update**](#updating-cam-after-a-fanci-update)
 - [**How to remove old or unused branches**](#how-to-remove-old-or-unused-branches)
 
 ## This page is a work in progress, and will likely be edited frequently over the next several weeks/months.
@@ -101,22 +101,22 @@ Note that the master list of CAM tests is in `<CAMROOT>/cime_config/testdefs/tes
 # How to submit code changes to be included in NorESMhub/FANCI
 (i.e., opening and managing a Pull Request)
 
-    - Add a title for your request, along with a description of what your pull request is doing. Fill out all fields in the template while removing any template comments. Be sure to list the issue(s) which are addressed by this pull request, taking care to use the [correct syntax](https://help.github.com/en/articles/closing-issues-using-keywords).
-    - Select the appropriate labels for this PR (e.g., "bug fix", "enhancement")
-    - To see the process that happens after you issue the request you may follow your issue on the [NorESMhub/FANCI project board](https://github.com/NorESMhub/FANCI/projects).
-    - If you are asked to make changes to your PR:
-        - Make the requested changes on your branch
-        - Re-run the test(s) you used to verify your work
-        - Commit the changes to your branch
-        - Push the commit(s) back to your GitHub FANCI fork
+- Add a title for your request, along with a description of what your pull request is doing. Fill out all fields in the template while removing any template comments. Be sure to list the issue(s) which are addressed by this pull request, taking care to use the [correct syntax](https://help.github.com/en/articles/closing-issues-using-keywords).
+- Select the appropriate labels for this PR (e.g., "bug fix", "enhancement")
+- Select reviewers if you are able to. Otherwise, one of the FANCI maintainers will assign reviewers. They will also assign the PR to the person who will merge the PR when it is ready.
+- If you are asked to make changes to your PR:
+    - Make the requested changes on your branch
+    - Re-run the test(s) you used to verify your work
+    - Commit the changes to your branch
+    - Push the commit(s) back to your GitHub FANCI fork
 
-5. If you are able to select a reviewer, please select the primary CAM software engineer (SE) who helped you during this process.  This person will perform the preliminary review before putting it out for full code review.  If there was no SE involved, do not select anyone and reviewers will be selected for you.
+1. If you are able to select a reviewer, please select anyone relevant who can help review the changes, however, usually include at least @Trudigard, @sarambh, and @gold2718. These people will review the code and provide feedback. If they are unable to review or do not with to review this PR, they will take themselves off the reviewer list.
 
-6. Once your PR moves up the queue and is ready for code review, you will see additional reviewers added to your PR. Please note that requests for changes show up as conversations in your PR.  The person making the request will hit the "Resolve conversation" button when they are happy with your changes, so you should not close them (i.e., do not hit "Resolve conversation" unless you are the original poster in it). Instead, you can add a comment to the conversation discussing your resolution.
+2. As reviewers provide feedback, requests for changes show up as conversations in your PR.  Allow the person making the request to hit the "Resolve conversation" button when they are happy with your changes (i.e., you should not hit "Resolve conversation" unless you are the original poster). Instead, you can add a comment to the conversation discussing your resolution.
 
-7. When you feel you have addressed all reviewer change requests, ask all reviewers to re-review the PR. To do this, click the "Re-request review" icon (two circular arrows) to the right of each reviewer's GitHub ID in the "Reviewers" list in the upper-right of the PR page. This notifies each reviewer to re-review the code. Repeat the last step and this step until there are no more change requests.
+3. When you feel you have addressed all reviewer change requests, ask all reviewers to re-review the PR. To do this, click the "Re-request review" icon (two circular arrows) to the right of each reviewer's GitHub ID in the "Reviewers" list in the upper-right of the PR page. This notifies each reviewer to re-review the code. Repeat the last step and this step until there are no more change requests.
 
-8. After the review is complete, the person assigned to the PR should merge the code. After that, the new merge point may be tagged and the relevant CAM branch should be updated.
+4. After the review is complete, the person assigned to the PR should merge the code. After that, the new merge point may be tagged and the relevant CAM branch should be updated.
 
 # Updating CAM after a FANCI update
 
